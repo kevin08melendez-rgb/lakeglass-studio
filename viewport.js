@@ -123,7 +123,7 @@ export function mount({root,project,save,toast,esc,download,id,builderData,upgra
     </div>
     <div class="vpsplit"><div class="vpview">
     <canvas aria-label="Model viewport"></canvas>
-    <output data-v="stats"></output><small>Drag to orbit · Shift-drag to pan · Scroll to zoom · Tap to select</small>
+    <output data-v="stats"></output><small>Drag to orbit · Two fingers to pan and zoom · Shift-drag to pan · Scroll to zoom · Tap to select</small>
     </div>
     <div class="glass vptools">
     <div class="vpbar"><button data-v="undo">Undo</button><button data-v="redo">Redo</button><button data-v="add">+ Cube</button></div>
@@ -271,12 +271,34 @@ export function mount({root,project,save,toast,esc,download,id,builderData,upgra
     canvas.toBlob(blob=>blob?download('model.png',blob,'image/png'):toast('Cannot capture viewport'))
   }
   canvas.onwheel=e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.1,20);schedule()}
+  const fingers=new Map()
+  function pair(){
+    const [a,b]=fingers.values()
+    return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
+  }
+  let pinch
   canvas.onpointerdown=e=>{
-    if(drag)return
+    if(e.pointerType==='touch'&&fingers.size<2){
+      fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+      if(fingers.size===2){
+        canvas.setPointerCapture(e.pointerId)
+        pinch={...pair(),zoom,pan};drag=null;return
+      }
+    }
+    if(drag||pinch)return
     canvas.setPointerCapture(e.pointerId)
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,pan,angle,moving:false,slide:e.shiftKey||e.button===1}
   }
   canvas.onpointermove=e=>{
+    if(fingers.has(e.pointerId)){
+      fingers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+      if(pinch){
+        const now=pair()
+        zoom=clamp(pinch.zoom*now.d/pinch.d,.1,20)
+        pan=[pinch.pan[0]+now.x-pinch.x,pinch.pan[1]+now.y-pinch.y]
+        schedule();return
+      }
+    }
     if(drag?.id!==e.pointerId)return
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y
     if(!drag.moving&&Math.hypot(dx,dy)<3)return
@@ -285,7 +307,14 @@ export function mount({root,project,save,toast,esc,download,id,builderData,upgra
     else{angle=[drag.angle[0]+dx*.4,clamp(drag.angle[1]+dy*.4,-90,90)];el('view').value='Orbit'}
     schedule()
   }
+  function release(e){
+    if(fingers.delete(e.pointerId)&&pinch){
+      pinch=null
+      for(const [id,{x,y}] of fingers)drag={id,x,y,pan,angle,moving:true,slide:false}
+    }
+  }
   canvas.onpointerup=e=>{
+    release(e)
     if(drag?.id!==e.pointerId)return
     if(!drag.moving){
       let depth=Infinity
@@ -297,7 +326,10 @@ export function mount({root,project,save,toast,esc,download,id,builderData,upgra
     }
     drag=null
   }
-  canvas.onlostpointercapture=()=>drag=null
+  canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+    release(e)
+    if(drag?.id===e.pointerId)drag=null
+  }
   const observer=new ResizeObserver(schedule)
   observer.observe(canvas)
   fit();controls()

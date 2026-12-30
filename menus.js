@@ -189,13 +189,14 @@ export function mount({root,project,save,toast,esc,download}) {
       let next=t
       node.setPointerCapture(e.pointerId)
       node.onpointermove=m=>{
+          if(m.pointerId!==e.pointerId)return
         const dx=100*(m.clientX-e.clientX)/r.width,dy=100*(m.clientY-e.clientY)/r.height
         next=normalize(resize?{...t,w:Math.min(100-t.x,round(t.w+dx)),h:Math.min(100-t.y,round(t.h+dy))}:
           {...t,x:round(t.x+dx),y:round(t.y+dy)})
         Object.assign(node.style,{left:next.x+'%',top:next.y+'%',width:next.w+'%',height:next.h+'%'})
       }
-      node.onpointercancel=()=>draw()
-      node.onpointerup=()=>next===t?draw():change(()=>items()[selected]=next)
+      node.onpointercancel=m=>{if(m.pointerId===e.pointerId)draw()}
+      node.onpointerup=m=>m.pointerId!==e.pointerId?undefined:next===t?draw():change(()=>items()[selected]=next)
     }
   }
   host.onchange=e=>{

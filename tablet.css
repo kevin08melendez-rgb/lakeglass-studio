@@ -1,0 +1,77 @@
+/* Touch-specific controls. Keep pinch zoom and text copy available outside editing surfaces. */
+#tabletFocus,#tabletDone{display:none}
+html.touchStudio{overscroll-behavior-y:none;-webkit-text-size-adjust:100%}
+.touchStudio body{overscroll-behavior-y:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.touchStudio :is(button,summary,label,.top,.sidebar,.toolbar,.panel-head,.nav-label,.lgCategory,#lgTabs,.swatches,canvas,.ui-el,.lgnode,.lghandle,img){
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent
+}
+.touchStudio :is(button,summary,a,label,input,select,textarea){touch-action:manipulation}
+.touchStudio :is(input,textarea,select,[contenteditable=true]){font-size:16px!important;scroll-margin-block:74px}
+.touchStudio :is(input,textarea,[contenteditable=true],pre,code){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.touchStudio :is(button,select,input:not([type=range],[type=checkbox],[type=radio],[type=color])){min-height:42px}
+.touchStudio input[type=range]{min-height:38px;touch-action:pan-y}
+.touchStudio input:is([type=checkbox],[type=radio]){min-width:20px;min-height:20px}
+.touchStudio :is(button:active,summary:active){filter:brightness(.93)}
+.touchStudio img{-webkit-user-drag:none}
+.touchStudio :is(#paint,#uiStage,.lgmenus .lgstage .lgnode,.lghandle,.cube-stage){touch-action:none}
+.touchStudio .lgmenus .lgsel b{width:28px;height:28px;max-width:45%;max-height:75%;border-radius:9px 0 0;touch-action:none}
+.touchStudio .lgmenus .lgplay .lgstage .lgnode{touch-action:manipulation}
+.touchStudio :is(.sidebar,dialog,#lgTabs,#lgProjects){overscroll-behavior:contain}
+.touchStudio dialog[open]{max-height:calc(var(--visibleHeight,100dvh) - 32px)!important;overflow:auto}
+.touchStudio #tabletDone:not([hidden]){display:block;position:fixed;z-index:1000;right:max(12px,env(safe-area-inset-right));top:var(--doneTop);min-width:72px;color:white;background:#096b73;box-shadow:0 3px 14px #102c4f38;border-radius:22px}
+.touchStudio #tabletFocus{display:block;white-space:nowrap}
+.touchStudio .top-actions{gap:6px}
+.touchStudio .top-actions button{padding:8px 12px}
+.touchStudio :is(#lgTabs,#lgProjects) button{min-height:42px}
+.touchStudio .sidebar nav button{min-height:44px}
+.touchStudio .sidebar{min-height:0}
+.touchStudio .lgGroup{max-width:100%;min-width:0}
+.touchStudio .tabletFocused .sidebar,.touchStudio .tabletFocused .top .brand,.touchStudio .tabletFocused #lgProjects,.touchStudio .tabletFocused footer,.touchStudio .tabletFocused .top-actions>*:not(#tabletFocus,#commands,#saveState,#exportProject){display:none}
+.touchStudio body.tabletFocused .shell{display:block;padding:8px}
+.touchStudio .tabletFocused .top{position:sticky;top:0;z-index:20;padding:6px 12px;backdrop-filter:blur(16px)}
+.touchStudio .tabletFocused #lgTabs{margin-bottom:4px}
+.touchStudio .tabletFocused .stage:has(#paint){padding:10px}
+.touchStudio .tabletFocused #paintWrap{width:min(95%,65dvh,680px);max-height:none}
+@media(min-width:761px){
+ .touchStudio .sidebar{position:sticky;top:6px;max-height:calc(100dvh - 12px);overflow-y:auto}
+ .touchStudio .sidebar #engine{flex-flow:column nowrap;overflow:visible}
+ .touchStudio .sidebar #engine button{white-space:normal}
+}
+@media(max-width:1000px){
+ .touchStudio .top{padding:9px 12px;gap:8px}
+ .touchStudio .brand small{display:none}
+ .touchStudio .logo{width:32px;height:32px}
+ .touchStudio .shell{padding:8px;gap:8px}
+ .touchStudio .bench{padding:12px}
+}
+
+
+/* Solid default surfaces and a single accent, with user layout controls retained. */
+:root{background:#eff2f6;--ink:#192f42;--muted:#52677b;--line:#ced8e0;--glass:#fff;--shadow:0 1px 3px #1828380a}
+html body{background:#eff2f6;color:var(--ink)}
+html.dark body{background:#121c26}
+body .top{background:#fff;box-shadow:none;border-color:var(--line)}
+html.dark .top{background:#1c2a38}
+body .logo{background:var(--lg-accent);box-shadow:none;border-radius:11px}
+body .logo span{background:none;transform:none;left:24%;top:22%;height:54%;width:50%;border:solid var(--lg-contrast);border-width:0 0 4px 4px;border-radius:0}
+body .glass{box-shadow:0 1px 3px #1023350a;border-color:var(--line);background:rgb(255 255 255 / var(--lg-opacity))}
+.dark body .glass{background:rgb(29 43 58 / var(--lg-opacity))}
+body button,body button.quiet,body .project-card,body .sidebar button{box-shadow:none;text-shadow:none;background-image:none}
+body button:not(.swatch):not(.active):not(.primary):not(.lgnode):not([style*="background"]){background-image:none}
+body button.primary,body button.active,body .sidebar nav button.active{color:var(--lg-contrast);background:var(--lg-accent);box-shadow:none;text-shadow:none;border-color:transparent}
+body button:not(.primary):not(.active):not(.swatch):not(.lgnode):not([style*="background"]):hover{background-color:#819ab920}
+body .brand em{color:var(--ink)}
+body .project-card{background-color:#859eb816}
+.touchStudio #tabletFocus[aria-pressed=true]{background:var(--lg-accent);color:var(--lg-contrast)}
+
+@media(min-width:761px) and (max-width:1000px){
+ .touchStudio body .shell{grid-template-columns:178px minmax(0,1fr)}
+ .touchStudio body.lgRight .shell{grid-template-columns:minmax(0,1fr) 178px}
+ .touchStudio .lgRight .sidebar{grid-column:2;grid-row:1}
+ .touchStudio .lgRight .lgGroup{grid-column:1;grid-row:1}
+ .touchStudio .workspace{grid-template-columns:minmax(0,1fr)}
+}
+.touchStudio .top-actions,.touchStudio .sidebar,.touchStudio .lgGroup,.touchStudio .panel,.touchStudio .main{min-width:0}
+.touchStudio .panel :is(input,select,textarea){max-width:100%;min-width:0}
+.touchStudio .panel .field{min-width:0}
+.touchStudio #tabletDone:not([hidden]){right:auto;left:calc(var(--doneRight,100vw) - 88px)}

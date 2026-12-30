@@ -1,4 +1,4 @@
-const defaults={width:235,blur:16,opacity:81,accent:'#116c89',motion:false,low:false,right:false,key:'k'}
+const defaults={width:235,blur:0,opacity:100,accent:'#116c89',motion:false,low:false,right:false,key:'k'}
 export function clean(s){
  const out={...defaults}
  for(const [name,min,max] of [['width',200,340],['blur',0,26],['opacity',50,100]])
@@ -6,6 +6,7 @@ export function clean(s){
  for(const name of ['motion','low','right'])out[name]=s?.[name]===true
  if(/^#[a-f0-9]{6}$/i.test(s?.accent))out.accent=s.accent
  if(['k','j','p'].includes(s?.key))out.key=s.key
+ if(out.width===258&&out.blur===24&&out.opacity===58&&out.accent==="#1484a5")Object.assign(out,{width:235,blur:0,opacity:100,accent:defaults.accent})
  return out
 }
 export function preferences(){
@@ -28,9 +29,9 @@ export function preferences(){
  const d=document.createElement('dialog')
  d.id='layoutPrefs'
  d.innerHTML=`<form method="dialog"><div class="row"><h2>Workspace settings</h2><button>Done</button></div>
- <fieldset><legend>Layout presets</legend><button type="button" value="default">Lake</button> <button type="button" value="aero">Aero</button> <button type="button" value="compact">Compact</button></fieldset>
+ <fieldset><legend>Layout presets</legend><button type="button" value="default">Standard</button> <button type="button" value="compact">Compact</button></fieldset>
  <label>Sidebar width<input type="range" min="200" max="340" name="width"></label>
- <label>Glass opacity<input type="range" min="50" max="100" name="opacity"></label>
+ <label>Panel opacity<input type="range" min="50" max="100" name="opacity"></label>
  <label>Blur<input type="range" min="0" max="26" name="blur"></label>
  <label>Active tool<input name="accent" type="color"></label>
  <label>Sidebar on right<input type="checkbox" name="right"></label>
@@ -51,7 +52,7 @@ export function preferences(){
   apply()
  }
  for(const b of d.querySelectorAll('fieldset button'))b.onclick=()=>{
-  prefs=clean({...prefs,...(b.value==='aero'?{blur:24,opacity:58,width:258,accent:'#1484a5',low:false}:b.value==='compact'?{width:200,low:true,accent:'#385681'}:defaults)})
+  prefs=clean({...prefs,...(b.value==='compact'?{width:200,low:true,accent:'#385681'}:defaults)})
   sync()
  }
  const btn=document.createElement('button')

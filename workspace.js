@@ -1,3 +1,4 @@
+import {touch} from './tablet.js'
 import {attachAsk} from './ask.js'
 import {preferences} from './preferences.js'
 const modules={
@@ -90,7 +91,8 @@ export function setup({navigate,esc,project,getState,switchProject}){
  let fav=[]
  try{const stored=JSON.parse(localStorage.lgTools);if(Array.isArray(stored))fav=stored}catch{}
  function palette(){
-  dialog.innerHTML='<input aria-label="Find a command" placeholder="Search tools, projects and settings…"><section></section>'
+  dialog.innerHTML='<button type="button" autofocus>Close</button><input aria-label="Find a command" placeholder="Search tools, projects and settings…"><section></section>'
+  dialog.firstChild.onclick=()=>dialog.close()
   const input=dialog.querySelector('input'), list=dialog.querySelector('section')
   const rows=buttons.map(b=>[b.innerText.trim()||b.textContent.trim(),()=>navigate(b.dataset.view),b.dataset.view])
   rows.sort((a,b)=>Number(fav.includes(b[2]))-Number(fav.includes(a[2])))
@@ -110,7 +112,7 @@ export function setup({navigate,esc,project,getState,switchProject}){
   }
   input.oninput=show
   input.onkeydown=e=>{if(e.key==='Enter')list.querySelector('button')?.click()}
-  show();dialog.showModal();input.focus()
+  show();dialog.showModal();if(!touch)input.focus()
  }
  el('#commands').onclick=palette
  document.addEventListener('keydown',e=>{

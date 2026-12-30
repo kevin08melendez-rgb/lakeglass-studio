@@ -1,7 +1,7 @@
 const kinds=['Ask a question','Fix a problem','Change a feature','Download or set up a tool','Review a project']
 export function compose(kind,message,p,view,options={}){
  if(!kinds.includes(kind)||!message.trim())throw Error('Write a question or request first.')
- const parts=['Lakeglass Studio 0.11 · '+kind,'Current tool · '+view,'Minecraft · '+p.version]
+ const parts=['Lakeglass Studio 0.11.1 · '+kind,'Current tool · '+view,'Minecraft · '+p.version]
  if(options.project)parts.push('Project · '+p.name+' ('+p.namespace+')')
  if(options.counts)parts.push('Design counts · '+[
   ['assets',p.assets],['items and blocks',p.contentCatalog?.entries],['recipes',p.recipes],['data rules',p.packRules],['story scenes',p.story?.scenes],['camera keys',p.cameraTrack?.keys]
@@ -61,6 +61,6 @@ export function attachAsk({project,notifications,view}){
   selectedText=code?code.value.slice(code.selectionStart,code.selectionEnd):''
   $('CodeRow').style.display=selectedText?'block':'none'
   active=project().id
-  update();box.showModal();$('Text').focus()
+  update();box.showModal();if(!navigator.maxTouchPoints)$('Text').focus()
  }
 }
