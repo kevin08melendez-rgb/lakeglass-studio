@@ -1,0 +1,1 @@
+{"name":"Lakeglass Studio","short_name":"Lakeglass","description":"Minecraft mod asset and interface workspace","start_url":"./","scope":"./","display":"standalone","background_color":"#d6f1f5","theme_color":"#d7f4fa","icons":[{"src":"./icon.png","sizes":"192x192","type":"image/png"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png"}]}
