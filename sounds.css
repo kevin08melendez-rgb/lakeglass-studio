@@ -1,0 +1,19 @@
+.seLab{display:grid;gap:14px;min-width:0;grid-template-columns:minmax(0,1fr);container-type:inline-size;font-size:14px}
+.seLab :is(h2,h3){margin:0 auto 0 0}
+.seLab .seCols{display:grid;grid-template-columns:minmax(235px,1fr) minmax(325px,2fr);gap:14px;align-items:start}
+.seLab article{display:grid;grid-template-columns:minmax(0,1fr);padding:16px;gap:14px;min-width:0}
+.seLab :is(header,.seRow){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.seLab label{display:grid;gap:5px;font-size:12px;font-weight:600;min-width:0}
+.seLab :is(button,input,select){min-height:36px;padding:6px 10px;min-width:0;font-size:13px;max-width:100%}
+.seLab :is(input,select){width:100%}
+.seLab label.seCheck{display:flex;align-items:center;gap:6px}
+.seLab .seCheck input{height:18px;width:18px;min-height:18px}
+.seLab small{display:block;line-height:1.55;opacity:.85}
+.seLab .seParams,.seLab .seVariants{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.seLab .seVariants button{display:grid;text-align:left;gap:4px;white-space:normal;overflow-wrap:anywhere}
+.seLab .seVariants button[aria-pressed=true]{background:#125e78;color:white;border-color:#18979c}
+.seLab .seVariants span{font-size:12px;font-weight:400}
+.seLab output{font-weight:600}
+.seLab summary{cursor:pointer}
+.seLab pre{font:13px/1.5 Consolas,monospace;overflow:auto;max-height:260px}
+@container(max-width:680px){.seLab .seCols{grid-template-columns:minmax(0,1fr)}.seLab article{padding:12px}.seLab .seParams{grid-template-columns:1fr 1fr}}

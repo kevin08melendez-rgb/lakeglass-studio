@@ -1,0 +1,20 @@
+.lglogic {display:grid;gap:10px;min-width:0;color:var(--ink);grid-template-columns:minmax(0,1fr)}
+.lglogic .lgbar,.lglogic #lgtools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lglogic .lgbar strong{font-size:20px;margin-right:12px}
+.lglogic .lgbar input,.lglogic button,.lglogic select{width:auto;font-size:13px;padding:7px 10px}
+.lglogic input[type=file]{max-width:180px}
+.lglogic #lgstatus{margin:0;font-size:13px;font-weight:600}
+.lglogic .lgscroll{height:clamp(340px,55vh,780px);overflow:auto;border-radius:16px;background:#112736;overscroll-behavior:contain}
+.lglogic .lgboard{position:relative;width:2280px;height:1520px;background:radial-gradient(circle,#426477 1px,transparent 1.5px) 0 0/20px 20px}
+.lglogic svg{position:absolute;inset:0;pointer-events:none;stroke-width:2.5;fill:none}
+.lglogic .lgn{width:200px;position:absolute;background:#203d50;color:white;border:1px solid #51768a;border-radius:12px;box-shadow:0 6px 18px #001a2e50}
+.lglogic .lgvisited{outline:2px solid #6fe2ae}
+.lglogic .lghandle{cursor:grab;touch-action:none;user-select:none;background:linear-gradient(100deg,#176784,#24627a);padding:9px;border-radius:12px 12px 0 0;font-size:13px;font-weight:600;height:38px}
+.lglogic .lgn button{background:none;color:#72ecff;border:none;padding:6px 3px;box-shadow:none;display:block}
+.lglogic .lghandle button{float:right;color:white;padding:0 4px;font-size:17px}
+.lglogic .lgports{display:flex;justify-content:space-between;padding:5px}
+.lglogic .lgn input{color:#e4f8ff;border:1px solid #537085;background:#152b3c;width:94%;padding:4px;margin:4px 3%;font-size:13px}
+.lglogic .lgn input[type=number]{width:58px}
+.lglogic button:is([data-port="value"],[data-port="integer"]){color:#f6bd67}
+.lglogic .lgn button:hover,.lglogic .lgn .lgpending{background:#ffffff26;outline:1px solid currentColor}
+.lglogic output{font-size:13px;overflow-wrap:anywhere}

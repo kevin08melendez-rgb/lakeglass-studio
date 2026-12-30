@@ -1,0 +1,33 @@
+.npcLab{font-size:14px;container-type:inline-size}
+.npcLab :is(h2,h3,p){margin:0}
+.npcLab label{display:grid;gap:5px;font-size:12px;font-weight:600;min-width:0}
+.npcLab small{display:block;line-height:1.48;opacity:.85}
+.npcLab button,.npcLab input,.npcLab select{min-width:0;min-height:32px;font-size:13px;padding:5px 8px}
+.npcLab input,.npcLab select{width:100%}
+.npcLab .npcRow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.npcLab .npcRow h2,.npcLab .npcRow h3{margin-right:auto}
+.npcLab .npcRoster{padding:12px;margin:12px 0;align-items:end}
+.npcLab .npcRoster small{margin-left:auto;max-width:330px}
+.npcLab .npcColumns{display:grid;grid-template-columns: minmax(205px,1fr) minmax(360px,2.35fr) minmax(250px,1.3fr);align-items:start;gap:12px}
+.npcLab section{display:grid;gap:12px;min-width:0;padding:14px;grid-template-columns:minmax(0,1fr)}
+.npcLab .npcFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.npcLab .npcWide{grid-column:1/-1}
+.npcLab .npcBoard{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;background:#143249;padding:6px;border-radius:12px}
+.npcLab .npcBoard button{aspect-ratio:1;width:100%;height:auto;min-height:0;padding:0;font:bold clamp(10px,1.6cqw,18px) system-ui;border-radius:4px;border:1px solid #ffffff12;background:#204558;color:#d4fffa;box-shadow:none}
+.npcLab .npcBoard .npc-wall{background:#547688;border:2px solid #6e8e9f}
+.npcLab .npcBoard .npc-actor{background:#7bf0cd;color:#12413f}
+.npcLab .npcBoard .npc-player{background:#ffc673;color:#542c0b}
+.npcLab .npcBoard .npc-route{background:#2c6584}
+.npcLab .npcBoard :is(.npc-home,.npc-office){background:#71559c}
+.npcLab .npcBoard .npcPath{outline:1px solid #80f3d2;outline-offset:-2px;color:#fff}
+.npcLab .npcBoard button:is(:hover,:focus-visible){outline:2px solid white;z-index:1}
+.npcLab #npcHistory{margin:0;list-style:none;padding:0;font-size:12px;line-height:1.85;opacity:.86}
+.npcLab #npcVitals,.npcLab #npcClock{font-variant-numeric:tabular-nums}
+.npcLab .npcRules{max-height:85dvh;overflow:auto}
+.npcLab .npcCard{display:grid;gap:5px;padding:10px;border-radius:12px;border:1px solid var(--line);background:#93c9d412}
+.npcLab .npcCard label{grid-template-columns:36px minmax(0,1fr);align-items:center}
+.npcLab .npcCard button{width:26px;min-height:26px;padding:1px}
+.npcLab .npcMatch{font-size:11px;margin-right:auto}
+.npcLab .npcChosen{border-color:#10a696;background:#42cdb426;box-shadow:inset 3px 0 #10a696}
+@container (max-width:940px){.npcLab .npcColumns{grid-template-columns:repeat(2,minmax(0,1fr))}.npcLab .npcPreview{grid-area:1/1/2/-1}}
+@container (max-width:560px){.npcLab .npcColumns{grid-template-columns:minmax(0,1fr)}.npcLab section{padding:10px}.npcLab .npcRules{max-height:none}.npcLab .npcBoard{gap:1px}}

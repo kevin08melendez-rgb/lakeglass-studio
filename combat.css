@@ -1,0 +1,18 @@
+.lgcombat .lgrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lgcombat .lgrow h2{margin:0 auto 0 0}
+.lgcombat .lgrow select{width:auto}
+.lgcombat .lgcols{display:grid;grid-template-columns:215px minmax(0,1fr) 215px;gap:12px;align-items:start}
+.lgcombat .lgfields{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:10px;margin-top:12px}
+.lgcombat .lgfields label{font-size:12px;color:var(--muted)}
+.lgcombat .lgfields input{width:100%;padding:6px;color:var(--ink)}
+.lgcombat #lgring{width:100%;background:linear-gradient(135deg,#103043,#071b32);border-radius:12px}
+.lgcombat .lgtrack{display:flex;height:18px;overflow:hidden;border-radius:4px}
+.lgcombat .lgtrack i{flex:1;background:#91a4b3;box-shadow:inset 1px 0 #fff4}
+.lgcombat .lgtrack .lgStartup{background:#188ac9}
+.lgcombat .lgtrack .lgActive{background:#f4b338}
+.lgcombat .lgtrack .lgRecovery{background:#9e79ea}
+.lgcombat .lgtrack .lgcontact{background:#f8517e}
+.lgcombat #lgtime{width:100%;margin:0;padding:0}
+.lgcombat button:disabled{opacity:.5}
+@media(max-width:1150px){.lgcombat .lgcols{grid-template-columns:1fr 1fr}.lgcombat .lgcols section:nth-child(2){grid-column:1/-1;grid-row:1}}
+@media(max-width:550px){.lgcombat .lgcols{grid-template-columns:1fr}}

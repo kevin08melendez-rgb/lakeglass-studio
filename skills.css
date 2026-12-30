@@ -1,0 +1,31 @@
+.lgSkills{color:var(--ink);font-size:14px;min-width:0}
+.lgSkills .skillBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lgSkills h2,.lgSkills .skillBar strong{margin:0 auto 0 0}
+.lgSkills #skillMessage{margin:10px 0 14px}
+.lgSkills .skillGrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start}
+.lgSkills article{padding:14px;min-width:0}
+.lgSkills article p{margin:8px 0 0}
+.lgSkills input,.lgSkills select{max-width:100%;min-width:0}
+.lgSkills #skillImport{width:190px}
+.lgSkills #skillXp{width:88px}
+.lgSkills .skillSummary{display:grid;gap:10px}
+.lgSkills .skillSummary output{font-weight:700;font-variant-numeric:tabular-nums}
+.lgSkills .skillScroll{max-height:62vh;overflow:auto;background:radial-gradient(#5898a34a 1px,transparent 1.5px) 0 0/16px 16px,linear-gradient(150deg,#102c43,#194c58);border-radius:14px;margin:10px 0}
+.lgSkills .skillMap{position:relative;margin:auto}
+.lgSkills .skillMap svg{max-width:none}
+.lgSkills .skillBox{position:absolute;width:158px;height:70px;display:grid;gap:3px;padding:10px 6px;background:#1a3c54;color:#d3e7f6;border:1px solid #5f8da6;border-radius:15px}
+.lgSkills .skillBox b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lgSkills .skillBox small{color:inherit;font-size:12px;font-weight:500}
+.lgSkills .skillBox[data-phase=Ready]{background:#164b72;border-color:#94dfff;color:#e4f6ff}
+.lgSkills .skillBox[data-phase=Learned]{background:#19665b;border-color:#65dfbd;color:#e0fff9}
+.lgSkills .skillBox[data-phase="Need XP"]{border-color:#e7bd80;color:#ffe4ab}
+.lgSkills .skillBox[aria-pressed=true],.lgSkills .skillBox:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.lgSkills .skillEdit{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.lgSkills .skillEdit>label{display:grid;gap:4px}
+.lgSkills .skillEdit strong{border-top:1px solid var(--line);padding-top:10px}
+.lgSkills .skillParents{display:grid;gap:4px;max-height:140px;overflow:auto}
+.lgSkills .skillParents label{display:flex;align-items:center;gap:5px}
+.lgSkills .skillParents input{min-height:16px;width:16px;height:16px;flex-shrink:0}
+.lgSkills #skillUnlock:not(:disabled),.lgSkills #skillApply{background:#126556;color:#fff;border-color:#27796c}
+@media(max-width:1050px){.lgSkills .skillGrid{grid-template-columns:minmax(0,1fr)}.lgSkills .skillEdit{grid-template-columns:repeat(2,minmax(0,1fr))}.lgSkills .skillEdit strong,.lgSkills .skillParents,.lgSkills .skillBar{grid-column:1/-1}}
+@media(max-width:520px){.lgSkills .skillEdit{grid-template-columns:minmax(0,1fr)}}

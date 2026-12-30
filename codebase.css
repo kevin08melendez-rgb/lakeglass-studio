@@ -1,0 +1,9 @@
+.cbDesk .cbPanes{display:grid;grid-template-columns:minmax(245px,1fr) minmax(0,2fr);gap:12px;align-items:start}
+.cbDesk .cbPanes article{display:grid;min-width:0}
+.cbDesk #cbResults{display:grid;gap:5px;max-height:320px;overflow:auto}
+.cbDesk #cbResults button{white-space:pre-wrap;text-align:left;overflow-wrap:anywhere;font-size:12px}
+.cbDesk #cbText{line-height:20px;white-space:pre;overflow:auto;width:100%;font-family:Consolas,monospace}
+.cbDesk #cbOpen,.cbDesk #cbQuery{max-width:100%;min-width:0;width:100%}
+.cbDesk #cbSummary{font-size:12px;max-height:220px}
+.cbDesk #cbLine{width:8em}
+@media(max-width:980px){.cbDesk .cbPanes{grid-template-columns:minmax(0,1fr)}}

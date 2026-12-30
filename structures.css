@@ -1,0 +1,7 @@
+.lgStructure .structurePair{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);align-items:start;gap:14px}
+.lgStructure article{align-content:start}
+.lgStructure article h3{margin:0}
+.lgStructure #structureCanvas{max-height:62vh;max-width:100%;width:auto;height:auto;justify-self:center;cursor:crosshair;image-rendering:pixelated}
+.lgStructure select,.lgStructure label,.lgStructure input{max-width:100%;min-width:0}
+.lgStructure #structureInfo{font-variant-numeric:tabular-nums;font-weight:600}
+@media(max-width:960px){.lgStructure .structurePair{grid-template-columns:minmax(0,1fr)}}

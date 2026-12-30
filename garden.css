@@ -1,0 +1,22 @@
+.lggarden{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;overflow-wrap:anywhere}
+.lggarden .grow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.lggarden .grow b{padding:6px 14px;background:var(--glass);border-radius:12px}
+.lggarden strong{font-size:20px;margin-right:auto}
+.lggarden button,.lggarden input{font-size:13px;padding:7px 10px}
+.lggarden input{min-width:0;width:100%}
+.lggarden input[type=file]{width:170px}
+.lggarden button:disabled{opacity:.55;cursor:default}
+.lggarden .gcols{display:grid;grid-template-columns:minmax(175px,1fr) minmax(350px,2.6fr) minmax(240px,1.45fr);align-items:start;gap:12px}
+.lggarden .gcols .glass{padding:14px;display:grid;gap:10px;border-radius:16px;max-height:68vh;overflow:auto}
+.lggarden .gcrop{display:grid;gap:6px;border-radius:12px;padding:9px;border:1px solid var(--line)}
+.lggarden .gcrop[aria-current=true]{outline:2px solid #22a998}
+.lggarden .gfields,.lggarden .gplots{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.lggarden .gfields label{display:grid;align-content:space-between;gap:5px;font-size:12px}
+.lggarden .gplots{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px;border-radius:16px;background:linear-gradient(135deg,#174651,#103628)}
+.lggarden .gplot{display:flex;flex-direction:column;justify-content:center;align-items:stretch;text-align:center;gap:7px;min-height:155px;padding:10px;color:#dbfff3;border-radius:12px;background:#ffffff10;border:1px solid #94e9b53d}
+.lggarden .gplot progress{width:100%;height:9px;accent-color:#77eebe}
+.lggarden .gplot button{background:#20594e;color:#dffdf8;border-color:#79d5be80}
+.lggarden .gplot button:enabled:hover{background:#347d66}
+.lggarden summary{cursor:pointer;margin-bottom:8px}
+@media(max-width:1150px){.lggarden .gcols{grid-template-columns:minmax(155px,1fr) minmax(340px,2.5fr)}.lggarden form{grid-column:1/-1}}
+@media(max-width:780px){.lggarden .gcols{grid-template-columns:minmax(0,1fr)}.lggarden .gcols section.glass{max-height:270px}.lggarden .gplot{padding:4px;font-size:12px}.lggarden .gplot button{padding:6px 2px}}

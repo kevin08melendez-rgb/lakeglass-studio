@@ -1,0 +1,23 @@
+.lgvp {display:grid;gap:12px;padding:8px;color:var(--ink);min-width:0}
+.lgvp .vpbar {display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.lgvp h2 {margin:0 auto 0 0;font-size:20px}
+.lgvp :is(button,select,input) {font-size:13px;min-height:34px;padding:6px 9px;max-width:100%}
+.lgvp label {display:flex;align-items:center;gap:5px;font-size:13px}
+.lgvp input[type=range]{width:76px}
+.lgvp input[type=checkbox]{width:16px}
+.lgvp .vpsplit {display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
+.lgvp .vpview {position:relative;overflow:hidden;min-height:400px;background:radial-gradient(ellipse at 38% 20%,#244862,#0b2032);border-radius:16px;color:#dcf9ff}
+.lgvp canvas {position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.lgvp canvas:active {cursor:grabbing}
+.lgvp .vpview :is(output,small){pointer-events:none;position:absolute;left:14px;padding:6px 10px;border-radius:8px;background:#05172599;color:#dcf9ff;font-size:12px}
+.lgvp output{top:12px}
+.lgvp .vpview small{bottom:12px}
+.lgvp .vptools,.lgvp fieldset {display:grid;gap:10px;padding:14px;min-width:0;border-radius:15px}
+.lgvp fieldset {border:0;padding:0;margin:0}
+.lgvp fieldset strong {font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.lgvp :is(.vpcoords,.vpaxes){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lgvp .vpaxes {grid-template-columns:repeat(6,minmax(0,1fr))}
+.lgvp .vpaxes button{padding:4px}
+.lgvp .vpcoords input,.lgvp .vptools select,.lgvp .vptools input:not([type=checkbox]){min-width:0;width:100%}
+.lgvp button:disabled {opacity:.48;cursor:default}
+@media(max-width:1000px){.lgvp .vpsplit {grid-template-columns:minmax(0,1fr)}.lgvp .vpview{min-height:46vh}}

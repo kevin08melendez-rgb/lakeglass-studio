@@ -1,0 +1,9 @@
+.lgworld .worldbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.lgworld .worldbar h2{margin:0 auto 8px 0}
+.lgworld .worldbar label{display:grid;font-size:13px;gap:5px;min-width:90px}
+.lgworld .worldbar input{max-width:100px}
+.lgworld .worldpair{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:15px;margin:15px 0}
+.lgworld canvas{display:block;width:100%;height:auto;max-height:none;border-radius:5px;background:linear-gradient(145deg,#123650,#091f33)}
+.lgworld #wmap{touch-action:none;cursor:crosshair;image-rendering:pixelated}
+.lgworld button:disabled{opacity:.45}
+@media(max-width:860px){.lgworld .worldpair{grid-template-columns:1fr}}

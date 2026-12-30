@@ -1,0 +1,19 @@
+.lgflip,.lgflip .fbpanel{display:grid;gap:12px;min-width:0}
+.lgflip .fbpanel{padding:16px;border-radius:18px;align-content:start}
+.lgflip :is(header,.fbrow){display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.lgflip h2{margin:0 auto 0 0}
+.lgflip h3{margin:0}
+.lgflip .fbworkspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,35%);gap:14px}
+.lgflip label{display:grid;gap:5px;font-size:13px}
+.lgflip :is(button,input,select){font-size:14px;min-height:36px;padding:6px 10px;min-width:0;max-width:100%}
+.lgflip button:disabled{opacity:.5;cursor:default}
+.lgflip .fbrow label{display:flex;align-items:center}
+.lgflip input[type=checkbox]{width:16px}
+.lgflip .fbcanvas{position:relative;height:clamp(260px,44vh,600px);border-radius:12px;background:repeating-conic-gradient(#143043 0 25%,#1c4054 0 50%) 0 0/24px 24px}
+.lgflip img{image-rendering:pixelated;object-fit:contain}
+.lgflip .fbcanvas img{position:absolute;inset:10%;width:80%;height:80%}
+.lgflip .fbtrack{display:flex;overflow-x:auto;gap:8px;padding:6px;align-items:stretch;min-height:75px}
+.lgflip .fbtrack button{display:grid;gap:6px;min-width:88px;justify-items:center;white-space:nowrap;font-size:12px}
+.lgflip .fbtrack button[aria-pressed=true]{outline:3px solid var(--blue)}
+.lgflip .fbtrack img{width:58px;height:58px}
+@media(max-width:950px){.lgflip .fbworkspace{grid-template-columns:minmax(0,1fr)}}

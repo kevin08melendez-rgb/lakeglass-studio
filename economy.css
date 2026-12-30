@@ -1,0 +1,36 @@
+.econLab{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;font-size:14px;container-type:inline-size;font-variant-numeric:tabular-nums}
+.econLab .econRow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.econLab :is(h2,h3){margin:0 auto 0 0}
+.econLab article{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:16px}
+.econLab :is(p,ol){margin:0}
+.econLab label{display:grid;gap:5px;font-size:12px;font-weight:600;min-width:0}
+.econLab .econRow label{flex:1 1 190px;max-width:390px}
+.econLab .econRow #econAdd{align-self:end}
+.econLab small{display:block;line-height:1.45;opacity:.88}
+.econLab #econStatus{flex:1 1 240px}
+.econLab :is(input,button){font-size:13px;min-height:34px;padding:5px 9px;min-width:0}
+.econLab input{width:100%}
+.econLab .econSettings{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.econLab .econScroll{overflow:auto;max-height:410px;border:1px solid var(--line);border-radius:11px}
+.econLab table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.econLab :is(td,th){text-align:right;padding:7px 9px;white-space:nowrap;vertical-align:middle}
+.econLab :is(td,th):first-child{text-align:left;min-width:175px}
+.econLab tr[data-eindex] td:first-child{min-width:220px}
+.econLab th{position:sticky;top:0;z-index:1;background:#164a60;color:#f4ffff;font-weight:600}
+.econLab td{border-top:1px solid var(--line)}
+.econLab td small{font-size:11px;line-height:1.3;margin:4px 2px 0}
+.econLab tr:nth-child(even) td{background:rgb(55 136 169 / 6%)}
+.econLab tbody tr:hover td{background:rgb(69 177 199 / 12%)}
+.econLab td input[type=number]{min-width:76px;text-align:right}
+.econLab button[data-delete-row]{color:#b52e38}
+.dark .econLab button[data-delete-row]{color:#ffb1b3}
+.econLab #econWallet,.econLab #econStats{padding:11px 14px;line-height:1.5;background:rgb(63 170 166 / 12%);border-radius:10px}
+.econLab meter{display:inline-block;vertical-align:middle;accent-color:#137c79;width:96px}
+.econLab #econHistory{padding-left:23px;line-height:1.6;max-height:155px;overflow:auto}
+.econLab #econHistory:empty{display:none}
+@container(max-width:530px){
+ .econLab article{padding:10px}
+ .econLab .econRow :is(h2,h3){flex-basis:100%}
+ .econLab :is(input,button){min-height:40px}
+ .econLab .econSettings{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

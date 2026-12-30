@@ -1,0 +1,27 @@
+.lgsk {display:grid;grid-template-columns:minmax(0,1fr);gap:10px;color:var(--ink);font-size:13px}
+.lgsk h2{margin:0 auto 0 0;font-size:20px}
+.lgsk .skrow,.lgsk label{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.lgsk :is(button,input,select){padding:6px 9px;font-size:13px;min-height:34px;max-width:100%;min-width:0}
+.lgsk [type=number]{width:78px}
+.lgsk [type=checkbox]{width:18px;min-height:18px;height:18px}
+.lgsk [type=range]{width:100%;accent-color:#128284;padding:0}
+.lgsk .sksplit{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
+.lgsk .skstage{position:relative;min-height:400px;background:radial-gradient(ellipse at 36% 20%,#244b62,#0b2032);border-radius:16px;overflow:hidden}
+.lgsk canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.lgsk [data-sk=lines]{pointer-events:none}
+.lgsk .skfoot,.lgsk .skbadge{position:absolute;left:12px;bottom:12px;padding:6px 10px;border-radius:10px;background:#05172599;color:#dcf9ff}
+.lgsk .skbadge{top:12px;bottom:auto;pointer-events:none}
+.lgsk .skpanel,.lgsk fieldset{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:9px;padding:14px}
+.lgsk fieldset{margin:0;padding:0;border:none}
+.lgsk .sktriple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.lgsk .sktriple input{width:100%;padding:5px}
+.lgsk [data-sk=insert]{color:white;background:#086c74}
+.lgsk .skrows{overflow:auto;max-height:180px}
+.lgsk .sktrack{display:grid;grid-template-columns:minmax(72px,16%) minmax(0,1fr);align-items:center;gap:16px;padding-right:16px}
+.lgsk .sktrack>button{text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lgsk .sktrack>div{position:relative;height:31px;cursor:crosshair;background:linear-gradient(transparent 47%,var(--line) 47% 53%,transparent 53%),repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 10%)}
+.lgsk .sktrack>div:after{content:'';position:absolute;left:var(--frame);top:0;height:100%;border-left:2px solid #fa8c32;pointer-events:none}
+.lgsk .sktrack [data-key]{position:absolute;top:50%;transform:translate(-50%,-50%);background:none;color:var(--ink);border:0;box-shadow:none;padding:0 2px}
+.lgsk .skactive{background:#3fc9c033;border-radius:10px}
+.lgsk button:disabled{opacity:.5}
+@media(max-width:1050px){.lgsk .sksplit{grid-template-columns:minmax(0,1fr)}.lgsk .skstage{min-height:40vh}}

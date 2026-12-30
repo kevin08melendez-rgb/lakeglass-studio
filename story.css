@@ -1,0 +1,27 @@
+.lgstory {display:grid;gap:12px;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.lgstory .strow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lgstory .strow strong{font-size:20px;margin-right:8px}
+.lgstory .strow label{flex:1 1 115px;min-width:0}
+.lgstory label{display:grid;gap:4px;font-size:12px;font-weight:600}
+.lgstory :is(button,input,select,textarea){font-size:13px;padding:7px 10px}
+.lgstory :is(input,select,textarea){width:100%;min-width:0;font-weight:400}
+.lgstory .stgrid{display:grid;grid-template-columns:minmax(155px,1fr) minmax(290px,2fr) minmax(250px,1.6fr);gap:12px}
+.lgstory .stgrid section{display:flex;flex-direction:column;gap:12px;padding:16px;max-height:68vh;overflow:auto;min-width:0;border-radius:16px}
+.lgstory .stgrid section>*{flex-shrink:0}
+.lgstory button[aria-pressed]{display:grid;text-align:left;gap:5px;padding:12px}
+.lgstory button[aria-pressed=true]{outline:2px solid #299ec2}
+.lgstory button:disabled{opacity:.58;cursor:default}
+.lgstory .stchoice{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.lgstory .stnotice{font-size:13px;max-height:52px;overflow:auto}
+.lgstory .stplay{background:linear-gradient(145deg,#134961,#112539);border-radius:16px;padding:20px;color:white}
+.lgstory .stplay small{color:#a0eee5}
+.lgstory .stplay p{white-space:pre-wrap;line-height:1.5}
+.lgstory .stplay button{display:block;color:white;background:#ffffff15;border:1px solid #c4f9ff50;margin:8px 0;width:100%;text-align:left}
+.lgstory .stplay button:enabled:hover{background:#ffffff30}
+@media(max-width:1100px){.lgstory .stgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lgstory .stgrid section:first-child{grid-column:1/-1;flex-direction:row}.lgstory button[aria-pressed]{width:155px}}
+@media(max-width:720px){.lgstory .stgrid{grid-template-columns:minmax(0,1fr)}}
+.lgstory .stquest{padding:12px 16px;border-radius:14px;min-width:0}
+.lgstory .stquest summary{cursor:pointer;font-weight:600;font-size:14px}
+.lgstory .stquest>*+*{margin-top:10px}
+.lgstory .stjournal{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid #a0eee544;font-size:13px}
+.lgstory .stjournal b{color:#a0eee5}
